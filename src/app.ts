@@ -1,4 +1,5 @@
 import Fastify from "fastify";
+
 import routes from "./routes";
 
 export default function buildApp() {

@@ -6,7 +6,13 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+
+    "prisma:migrate":"npx prisma migrate dev --name init",
+    "prisma:generate":"npx prisma generate",
+    "prisma:studio":"npx prisma studio"
   },
   "keywords": [],
   "author": "",

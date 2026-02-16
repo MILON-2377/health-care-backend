@@ -1,0 +1,14 @@
+
+
+model Specialtie {
+    id String @id @default(uuid())
+    name String
+    description String
+    isActive Boolean @default(false)
+    createdAt DateTime
+    updatedAt DateTime @updatedAt
+
+
+    @@index([isActive])
+    @@map("specialties")
+}
