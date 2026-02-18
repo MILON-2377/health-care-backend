@@ -11,14 +11,10 @@ model User {
     accounts Account[]
     sessions Session[]
 
-    @@map("users")
-}
+    doctor Doctor?
+    patient Patient?
 
-enum UserRole {
-    SUPER_ADMIN
-    ADMIN
-    DOCTOR
-    PATIENT
+    @@map("users")
 }
 
 model Session {

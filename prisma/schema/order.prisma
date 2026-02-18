@@ -1,0 +1,48 @@
+model Order {
+  id        String   @id @default(uuid())
+  patientId String
+  total     Decimal  @db.Decimal(10, 2)
+  status    OrderStatus @default(PENDING)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  patient   Patient @relation(fields: [patientId], references: [id])
+  items     OrderItem[]
+  payment   Payment?
+
+  @@index([patientId])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String   @id @default(uuid())
+  orderId   String
+  sessionPackageId String
+  price     Decimal  @db.Decimal(10, 2)
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order           Order          @relation(fields: [orderId], references: [id])
+  sessionPackage  SessionPackage @relation(fields: [sessionPackageId], references: [id])
+
+  @@index([orderId])
+  @@index([sessionPackageId])
+  @@map("orderItems")
+}
+
+model Payment {
+  id        String   @id @default(uuid())
+  orderId   String
+  amount    Decimal  @db.Decimal(10, 2)
+  method    PaymentMethod
+  status    PaymentStatus @default(PENDING)
+  transactionId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+  @@map("payments")
+}

@@ -1,0 +1,17 @@
+
+model SessionPackage {
+    id String @id @default(uuid())
+    title String
+    description String?
+    totalSessions Int
+    price Decimal @db.Decimal(10, 2)
+    isActive Boolean @default(true)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    userSessions UserSession[]
+
+
+    @@index([isActive])
+    @@map("sessionPackages")
+}

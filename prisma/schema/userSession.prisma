@@ -1,0 +1,18 @@
+model UserSession {
+  id              String   @id @default(uuid())
+  patientId       String
+  sessionPackageId String
+  remainingSessions Int
+  expiresAt       DateTime
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  patient         Patient        @relation(fields: [patientId], references: [id])
+  sessionPackage  SessionPackage @relation(fields: [sessionPackageId], references: [id])
+  sessions        Session[]
+
+  @@index([patientId])
+  @@index([sessionPackageId])
+  @@map("userSessions")
+}

@@ -1,0 +1,25 @@
+model Doctor {
+    id     String @id @default(uuid())
+    userId String @unique
+
+    licenseNumber    String   @unique
+    yearOfExperience Int
+    bio              String?
+    consultationFee  Decimal? @db.Decimal(10, 2)
+
+    isVerified Boolean      @default(false)
+    status     DoctorStatus @default(ACTIVE)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    user User @relation(fields: [userId], references: [id])
+
+    doctorSpecialties DoctorSpecialty[]
+    medicalRecord MedicalRecord[]
+    doctorAvailabilities DoctorAvailability[]
+
+    @@index([status])
+    @@index([isVerified])
+    @@map("doctors")
+}

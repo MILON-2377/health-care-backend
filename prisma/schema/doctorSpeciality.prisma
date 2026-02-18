@@ -1,0 +1,15 @@
+model DoctorSpecialty {
+    id          String @id @default(uuid())
+    doctorId    String
+    specialtyId String
+
+    doctor    Doctor    @relation(fields: [doctorId], references: [id])
+    specialty Specialty @relation(fields: [specialtyId], references: [id])
+
+    createdAt DateTime @default(now())
+
+    @@index([doctorId, specialtyId])
+    @@index([doctorId])
+    @@index([specialtyId])
+    @@map("doctorSpecialties")
+}
