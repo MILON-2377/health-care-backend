@@ -12,6 +12,10 @@ model Patient {
     updatedAt DateTime @updatedAt
 
     medicalRecords MedicalRecord[]
+    appointments   Appointment[]
+    userSessions  UserSession[]
+    conversations   Conversation[]
+    orders          Order[]
 
     user User @relation(fields: [userId], references: [id])
 

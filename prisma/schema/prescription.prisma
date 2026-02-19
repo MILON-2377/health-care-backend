@@ -1,18 +1,16 @@
-
 model Prescription {
-    id String @id @default(uuid())
-    medicalRecordId String @unique
-    medicationName String
-    dosage String
-    frequency String
-    duration String
+  id              String @id @default(uuid())
+  medicalRecordId String
+  medicationName  String
+  dosage          String
+  frequency       String
+  duration        String
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-    medicalRecord MedicalRecord @relation(fields: [medicalRecordId], references: [id])
+  medicalRecord MedicalRecord @relation(fields: [medicalRecordId], references: [id])
 
-    @@index([medicalRecordId])
-    
-    @@map("prescriptions")
+  @@index([medicalRecordId])
+  @@map("prescriptions")
 }

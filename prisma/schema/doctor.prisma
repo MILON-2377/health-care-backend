@@ -16,8 +16,10 @@ model Doctor {
     user User @relation(fields: [userId], references: [id])
 
     doctorSpecialties DoctorSpecialty[]
-    medicalRecord MedicalRecord[]
+    medicalRecords MedicalRecord[]
     doctorAvailabilities DoctorAvailability[]
+    appointments Appointment[]
+    conversations Conversation[]
 
     @@index([status])
     @@index([isVerified])

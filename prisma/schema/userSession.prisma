@@ -10,7 +10,7 @@ model UserSession {
 
   patient         Patient        @relation(fields: [patientId], references: [id])
   sessionPackage  SessionPackage @relation(fields: [sessionPackageId], references: [id])
-  sessions        Session[]
+  sessions        Appointment[]
 
   @@index([patientId])
   @@index([sessionPackageId])

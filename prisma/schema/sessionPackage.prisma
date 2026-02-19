@@ -10,7 +10,7 @@ model SessionPackage {
     updatedAt DateTime @updatedAt
 
     userSessions UserSession[]
-
+    orderItems OrderItem[]
 
     @@index([isActive])
     @@map("sessionPackages")

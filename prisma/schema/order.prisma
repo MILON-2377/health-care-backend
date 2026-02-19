@@ -8,7 +8,7 @@ model Order {
 
   patient   Patient @relation(fields: [patientId], references: [id])
   items     OrderItem[]
-  payment   Payment?
+  payment   Payment[]
 
   @@index([patientId])
   @@map("orders")
